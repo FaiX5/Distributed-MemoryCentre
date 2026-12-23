@@ -1,8 +1,9 @@
 # OCR flow: always via Megamind MCP
 
-Policy: all image OCR goes through the Memory Center MCP server on Megamind.
-Do not run local Tesseract and do not load local OCR/embedding models or
-`memory-center/.embedlibs` on the client.
+Policy: all image OCR, for every agent/client using the Memory Center (not just
+one), goes through the Memory Center MCP server on Megamind. Do not run local
+Tesseract and do not load local OCR/embedding models or `memory-center/.embedlibs`
+on the client. Do not use `vision_analyze` or any cloud vision model for OCR.
 
 ## Flow
 
@@ -75,7 +76,8 @@ For a real client, capture the `Mcp-Session-Id` response header from
 
 ## Rules
 
-- Use the `ocr` MCP tool for every image OCR request.
+- Use the `ocr` MCP tool for every image OCR request, from every agent/client.
+- Do not use `vision_analyze` or any cloud vision model for OCR.
 - Do not use a local `tesseract` binary or local model files.
 - If OCR fails, check Megamind `:8085`/the OCR service and the MCP token; do not
   fall back to local OCR.
