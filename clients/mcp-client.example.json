@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "memory-core": {
+      "url": "http://memory-core:8090/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MEMORY_CENTER_TOKEN}"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+[Unit]
+Description=Distributed Memory Layer server (MCP + HTTP)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=memory
+Group=memory
+WorkingDirectory=/opt/distributed-memory-layer/server
+EnvironmentFile=/etc/distributed-memory-layer/env
+ExecStart=/opt/distributed-memory-layer/server/.venv/bin/python -m uvicorn consolidated_gateway:app --host 127.0.0.1 --port 8090 --no-access-log
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

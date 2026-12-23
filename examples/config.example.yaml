@@ -1,0 +1,20 @@
+plugins:
+  entries:
+    memory_center:
+      enabled: true
+      settings:
+        enabled: true
+        # Remote mode: the core owns the vault/ledger/indexes. These paths are
+        # the core paths used by tooling; the agent does not need local copies.
+        vault_root: "/srv/memory/Obsidian"
+        ledger_path: "/srv/memory/memory-center/ledger.sqlite3"
+        local_rag_db: "/srv/memory/local-rag/memory.db"
+        projects_db: "/srv/memory/memory-center/projects.sqlite3"
+        indexer:
+          manifest_path: "/srv/memory/memory-center/localrag-vault-index.json"
+        pre_llm:
+          semantic_fallback:
+            index_path: "/srv/memory/local-rag/memory-semantic.db"
+        # Client environment (set in the service env, not necessarily here):
+        # MEMORY_CENTER_REMOTE_URL=http://memory-core:8090/memory-center
+        # MEMORY_CENTER_REMOTE_TOKEN_FILE=/etc/memory-center/token
