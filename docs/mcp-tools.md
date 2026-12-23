@@ -53,6 +53,22 @@ is primarily for the plugin/dashboard; MCP is the preferred client surface.
   acknowledgement mismatches fail rather than merge. The checkpoint advances only
   after the core acknowledges the last message.
 
+## Model tools (OCR/embedding)
+
+The bundled model gateway also exposes model tools on the same `/mcp` endpoint:
+
+| Tool | Purpose | Parameters | Notes |
+|---|---|---|---|
+| `ocr` | OCR an image with Tesseract on Megamind | `image_base64`, optional `language` | Runs on Megamind at `:8085`; returns text. This is the only OCR path. |
+| `embed` | Embed strings with Megamind's embedding model | `texts` | Runs on Megamind. |
+| `transcribe` | Transcribe audio (Whisper) on Megamind | `audio_base64`, optional language | Runs on Megamind. |
+| `synth` | Text-to-speech via Piper on Megamind | `text` | Returns base64 WAV. |
+| `chat` | Chat completion on Megamind | `messages` | Model gateway. |
+
+Policy: OCR always uses the `ocr` MCP tool. Do not run local Tesseract or load
+local EmbeddingGemma LiteRT models / `.embedlibs` on the client. See
+`docs/ocr-pipeline.md`.
+
 ## Client configuration
 
 Generic MCP client (streamable HTTP):
